@@ -34,7 +34,20 @@
 .photo-input{grid-column:1/-1;padding:9px;background:#fff8e9;border:1px dashed #c9a45e}
 .photo-preview-wrap{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:10px;background:#fff8e9;border:1px solid #ead7ae;border-radius:9px;color:#765b3c;font-size:12px}
 .photo-preview-wrap[hidden],.recipient-photo-card-wrap[hidden]{display:none}
-.bodyphoto-preview-wrap img{width:76px;height:76px;object-fit:cover;border-radius:50%;border:3px solid #c69a43;box-shadow:0 3px 10px #6c2a2420}
+/* Recipient picture - small circular preview */
+.photo-preview-wrap img {
+    display: block;
+    width: 90px !important;
+    height: 90px !important;
+    min-width: 90px;
+    max-width: 90px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 50% !important;
+    border: 3px solid #c69a43;
+    box-shadow: 0 3px 10px #6c2a2420;
+    flex-shrink: 0;
+}
 .remove-photo{border:0;border-radius:5px;padding:7px 10px;background:#9c1628;color:#fff;font-size:10px;font-weight:700;cursor:pointer}
 .recipient-photo-card-wrap{margin:15px auto 5px}
 .recipient-photo-card-wrap img{display:block;width:clamp(110px,22vw,165px);height:clamp(110px,22vw,165px);object-fit:cover;border-radius:50%;border:7px solid #fff;background:#fff;outline:3px solid #c69a43;box-shadow:0 8px 24px #5c321e25;margin:auto}
