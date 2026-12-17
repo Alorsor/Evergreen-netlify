@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#7b0015">
+<title>A Special Christmas Surprise</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="snowfall" aria-hidden="true"></div>
+<section id="doorScreen" class="door-screen">
+  <div class="door-frame">
+    <div class="wood-door left-door"><div class="glass-grid"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="door-panel"></div></div>
+    <div class="wood-door right-door"><div class="glass-grid"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="door-panel"></div></div>
+    <div class="bell-area"><div class="touch-label">Touch the bell</div><div class="arrow-down">↓</div><button id="bellButton" class="hanging-bell" aria-label="Touch the Christmas bell"><span class="bell-ribbon">🎀</span><span class="bell-icon">🔔</span></button></div>
+  </div>
+  <p class="door-caption">A little Christmas surprise is waiting for you</p>
+</section>
+
+<section id="formScreen" class="greeting-page" hidden>
+ <div class="page-border"></div><div class="side-decor left-decor">🎄<br>❄<br>🔔<br>⭐<br>🎁<br>❄<br>🎄</div><div class="side-decor right-decor">⭐<br>🎄<br>❄<br>🎁<br>🔔<br>❄<br>🎄</div>
+ <main class="poster">
+  <div class="brand-word">ALORSOR</div><div class="wishing">Wishing You</div><div class="advance">In Advance</div>
+  <div class="tiny-line">May your days be merry and bright</div>
+  <div class="christmas-logo"><span class="little-star">✦</span><span class="merry">Merry</span><span class="christmas">Christmas</span><span class="holly">❄</span></div>
+  <div class="snow-people"><span class="snowman-bob">☃️</span><span class="santa-bob" aria-label="Animated Santa">🎅🏻</span><span class="snowman-bob delay">⛄</span></div>
+  <div class="countdown-panel">
+   <div class="countdown-title">🎄 COUNTDOWN TO CHRISTMAS DAY 🎄</div>
+   <div class="countdown-units" aria-live="off">
+    <div><strong id="countDays">--</strong><span>DAYS</span></div>
+    <div><strong id="countHours">--</strong><span>HOURS</span></div>
+    <div><strong id="countMinutes">--</strong><span>MINUTES</span></div>
+    <div><strong id="countSeconds">--</strong><span>SECONDS</span></div>
+   </div>
+   <div class="countdown-date">25 DECEMBER <span id="christmasYear"></span></div>
+  </div>
+  <div class="form-panel">
+   <div class="form-intro">SEND A CHRISTMAS SURPRISE</div>
+   <form id="createForm">
+    <label for="sender">Your name</label><input id="sender" maxlength="45" placeholder="Enter your name here..." required>
+    <label for="recipient">Recipient's name</label><input id="recipient" maxlength="45" placeholder="Who are you wishing?" required>
+    <label for="recipientPhoto" class="photo-label">Add a picture of the recipient (optional)<br>@designed by:Alorsor</label>
+    <input id="recipientPhoto" class="photo-input" type="file" accept="image/jpeg,image/png,image/webp,image/gif">
+    <div id="photoPreviewWrap" class="photo-preview-wrap" hidden>
+      <img id="photoPreview" alt="Preview of the recipient's picture">
+      <P>@designed by:Alorsor</P>
+      <span>Recipient picture preview</span>
+      <button id="removePhotoButton" type="button" class="remove-photo">REMOVE PICTURE</button>
+    </div>
+    <button id="goButton" class="go-button" type="submit">✦ &nbsp; GO &nbsp; ➜</button>
+   </form>
+   <p id="formError" class="form-error" role="alert"></p>
+   <div id="linkResult" class="link-result" hidden><strong>✨ Your greeting link is ready!</strong><input id="generatedLink" readonly aria-label="Generated link"><a id="openLinkButton" class="open-link" target="_blank" rel="noopener">OPEN GREETING ↗</a><div class="share-actions"><button id="copyButton" type="button">COPY LINK</button><button id="shareButton" type="button">SHARE ↗</button></div></div>
+  </div>
+  <div class="bottom-greeting">❄ &nbsp; SPREAD LOVE, JOY & CHRISTMAS CHEER &nbsp; ❄</div>
+ </main>
+</section>
+
+<section id="giftScreen" class="gift-screen" hidden>
+ <div class="gift-note">A CHRISTMAS SURPRISE FOR YOU</div>
+ <h1 id="giftRecipientName">Someone has sent you a Christmas surprise!</h1>
+ <p class="gift-instruction">Tap the present below to open your greeting.</p>
+ <button id="openGiftButton" class="gift-open-button" type="button" aria-label="Open your Christmas present">
+  <span class="gift-sparkle sparkle-one">✦</span><span class="gift-sparkle sparkle-two">✧</span>
+  <span class="gift-box-art"><span class="gift-bow">🎀</span><span class="gift-lid"></span><span class="gift-box"><span class="gift-ribbon"></span></span></span>
+  <span class="gift-tap-label">TAP TO OPEN</span>
+ </button>
+ <p class="gift-from-line">A little joy, wrapped just for you ♥</p>
+</section>
+
+<section id="cardScreen" class="card-screen" hidden>
+ <div class="side-decor left-decor">🎄<br>❄<br>🔔<br>⭐<br>🎁<br>❄<br>🎄</div><div class="side-decor right-decor">⭐<br>🎄<br>❄<br>🎁<br>🔔<br>❄<br>🎄</div>
+ <article class="beautiful-card">
+  <div class="card-topline">✧ A CHRISTMAS MESSAGE JUST FOR YOU ✧</div>
+  <div id="recipientHeadline" class="recipient-headline">A Christmas wish just for you</div>
+  <div class="card-wreath">🎄</div>
+  <div id="recipientPhotoCardWrap" class="recipient-photo-card-wrap" hidden>
+    <img id="recipientPhotoCard" alt="A picture of the recipient">
+  </div>
+  <div class="card-from">A special wish from <strong id="fromName"></strong></div>
+  <h1>Merry <span>Christmas</span></h1>
+  <div class="card-illustration"><span class="snowman-bob">☃️</span><span class="gift-bob">🎁</span><span class="santa-bob">🎅🏻</span></div>
+  <div class="card-dear">Dear <strong id="toName"></strong>,</div>
+  <p class="card-message">May the magic of Christmas fill your home with happiness, your heart with love, and your days with laughter. May every moment bring a reason to smile, and may the New Year shine with hope and beautiful blessings.</p>
+  <div class="card-signoff">Wishing you peace, joy & endless love</div><div class="card-heart">♥</div>
+  <div class="card-bottom">MAY YOUR CHRISTMAS BE MAGICAL</div>
+  <div class="card-countdown">Christmas countdown: <strong class="count-days-inline">--</strong> days to go</div>
+ </article>
+ <div class="make-own"><p>Keep the Christmas joy travelling!</p><button id="makeOwnButton" class="go-button">CREATE YOUR OWN GREETING ➜</button></div>
+</section>
+<section id="notFoundScreen" class="not-found" hidden><div>🎁</div><h1>This surprise could not be found</h1><p>The greeting link may be incorrect.</p><button id="homeButton" class="go-button">CREATE A GREETING</button></section>
+<footer>Made with ♥ for the most wonderful time of the year
+  Made with ♥ for the most wonderful time of the year
+
+  <div style="margin-top:12px;">
+    <a href="/admin.html"
+       style="color:#a17a36;
+       font-size:11px;
+       text-decoration:none;
+       letter-spacing:1px;">
+       🔒 ADMIN ACCESS
+    </a>
+  </div>
+</footer>
+<script>
+const $ = id => document.getElementById(id);
+const doorScreen = $("doorScreen"), formScreen = $("formScreen"), giftScreen = $("giftScreen"), cardScreen = $("cardScreen"), notFoundScreen = $("notFoundScreen");
+let currentShareUrl = "";
+let selectedPhoto = null;
+let loadedGreeting = null;
+
+function show(screen) {
+  [doorScreen, formScreen, giftScreen, cardScreen, notFoundScreen].forEach(s => s.hidden = s !== screen);
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function openDoors() {
+  const doors = document.querySelectorAll(".wood-door");
+  doors[0].animate([{ transform: "perspective(800px) rotateY(0)" }, { transform: "perspective(800px) rotateY(-75deg)" }], { duration: 650, fill: "forwards" });
+  doors[1].animate([{ transform: "perspective(800px) rotateY(0)" }, { transform: "perspective(800px) rotateY(75deg)" }], { duration: 650, fill: "forwards" });
+  setTimeout(() => {
+    show(formScreen);
+    doors.forEach(d => d.getAnimations().forEach(a => a.cancel()));
+  }, 650);
+}
+$("bellButton").addEventListener("click", openDoors);
+
+function displayGreeting(greeting) {
+  if (!greeting || typeof greeting.sender !== "string" || typeof greeting.recipient !== "string" || !greeting.sender.trim() || !greeting.recipient.trim()) {
+    show(notFoundScreen);
+    return;
+  }
+  loadedGreeting = greeting;
+  $("giftRecipientName").textContent = `${greeting.recipient}, someone has sent you a Christmas surprise!`;
+  document.title = `A Christmas surprise for ${greeting.recipient}`;
+  show(giftScreen);
+}
+
+$("recipientPhoto").addEventListener("change", event => {
+  const file = event.target.files && event.target.files[0];
+  $("formError").textContent = "";
+  if (!file) {
+    selectedPhoto = null;
+    $("photoPreviewWrap").hidden = true;
+    return;
+  }
+  if (!["image/jpeg", "image/png", "image/webp", "image/gif"].includes(file.type)) {
+    event.target.value = "";
+    selectedPhoto = null;
+    $("formError").textContent = "Choose a JPG, PNG, WEBP or GIF picture.";
+    $("photoPreviewWrap").hidden = true;
+    return;
+  }
+  if (file.size > 5 * 1024 * 1024) {
+    event.target.value = "";
+    selectedPhoto = null;
+    $("formError").textContent = "The picture must be 5 MB or smaller.";
+    $("photoPreviewWrap").hidden = true;
+    return;
+  }
+  selectedPhoto = file;
+  $("photoPreview").src = URL.createObjectURL(file);
+  $("photoPreviewWrap").hidden = false;
+});
+$("removePhotoButton").addEventListener("click", () => {
+  $("recipientPhoto").value = "";
+  $("photoPreview").removeAttribute("src");
+  $("photoPreviewWrap").hidden = true;
+  selectedPhoto = null;
+});
+
+$("createForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const sender = $("sender").value.trim();
+  const recipient = $("recipient").value.trim();
+  const error = $("formError");
+  const go = $("goButton");
+  error.textContent = "";
+  $("linkResult").hidden = true;
+  if (!sender || !recipient) {
+    error.textContent = "Please enter both names.";
+    return;
+  }
+  go.disabled = true;
+  go.textContent = "CREATING YOUR LINK…";
+  try {
+    let photo = null;
+    if (selectedPhoto) {
+      photo = await new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result).split(",")[1] || "");
+        reader.onerror = () => reject(new Error("Could not read the selected picture."));
+        reader.readAsDataURL(selectedPhoto);
+      });
+    }
+    const response = await fetch("/api/greetings", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ sender, recipient, photo, photoType: selectedPhoto?.type || null })
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(result.error || "The greeting could not be created.");
+    currentShareUrl = new URL(result.url, window.location.origin).href;
+    $("generatedLink").value = currentShareUrl;
+    $("openLinkButton").href = currentShareUrl;
+    $("linkResult").hidden = false;
+    $("linkResult").scrollIntoView({ behavior: "smooth", block: "nearest" });
+  } catch (err) {
+    error.textContent = err.message || "Could not connect to the server. Please try again.";
+  } finally {
+    go.disabled = false;
+    go.innerHTML = "✦ &nbsp; GO &nbsp; ➜";
+  }
+});
+
+async function copyLink() {
+  if (!currentShareUrl) return false;
+  try {
+    await navigator.clipboard.writeText(currentShareUrl);
+    return true;
+  } catch {
+    const field = $("generatedLink");
+    field.focus();
+    field.select();
+    field.setSelectionRange(0, field.value.length);
+    return document.execCommand("copy");
+  }
+}
+$("copyButton").addEventListener("click", async () => {
+  const copied = await copyLink();
+  $("copyButton").textContent = copied ? "COPIED!" : "SELECT AND COPY";
+  setTimeout(() => $("copyButton").textContent = "COPY LINK", 1800);
+});
+
+$("shareButton").addEventListener("click", async () => {
+  if (!currentShareUrl) return;
+  const shareData = { title: "A Christmas surprise", text: "I've made a Christmas greeting for you. Open your surprise!", url: currentShareUrl };
+  if (navigator.share) {
+    try { await navigator.share(shareData); }
+    catch (err) { if (err.name !== "AbortError") alert("You can copy the link and share it."); }
+  } else {
+    const copied = await copyLink();
+    alert(copied ? "Link copied. Paste it into WhatsApp or another app." : "Please select and copy the link from the box above.");
+  }
+});
+
+function openGift() {
+  if (!loadedGreeting) {
+    show(notFoundScreen);
+    return;
+  }
+  const gift = $("openGiftButton");
+  gift.classList.add("gift-opening");
+  setTimeout(() => {
+    const greeting = loadedGreeting;
+    $("fromName").textContent = greeting.sender;
+    $("toName").textContent = greeting.recipient;
+    $("recipientHeadline").textContent = `A Christmas wish for ${greeting.recipient}`;
+    const photoWrap = $("recipientPhotoCardWrap");
+    if (greeting.photo) {
+      $("recipientPhotoCard").src = greeting.photo;
+      photoWrap.hidden = false;
+    } else {
+      $("recipientPhotoCard").removeAttribute("src");
+      photoWrap.hidden = true;
+    }
+    document.title = `Merry Christmas, ${greeting.recipient}!`;
+    show(cardScreen);
+    const card = document.querySelector(".beautiful-card");
+    if (card && card.animate) card.animate(
+      [{ opacity: 0, transform: "translateY(35px) scale(.92)" }, { opacity: 1, transform: "translateY(0) scale(1)" }],
+      { duration: 700, easing: "cubic-bezier(.2,.8,.2,1)" }
+    );
+  }, 850);
+}
+
+$("openGiftButton").addEventListener("click", openGift);
+
+$("makeOwnButton").addEventListener("click", () => {
+  history.pushState({}, "", "/");
+  $("createForm").reset();
+  selectedPhoto = null;
+  $("photoPreviewWrap").hidden = true;
+  $("linkResult").hidden = true;
+  $("formError").textContent = "";
+  currentShareUrl = "";
+  loadedGreeting = null;
+  document.title = "A Special Christmas Surprise";
+  show(doorScreen);
+});
+$("homeButton").addEventListener("click", () => {
+  history.pushState({}, "", "/");
+  show(doorScreen);
+});
+
+async function loadFromLink() {
+  const match = window.location.pathname.match(/^\/g\/([^/]+)\/?$/);
+  if (match) {
+    try {
+      const response = await fetch(`/api/greetings/${encodeURIComponent(match[1])}`);
+      if (!response.ok) throw new Error("Greeting not found");
+      displayGreeting(await response.json());
+    } catch {
+      show(notFoundScreen);
+    }
+    return;
+  }
+  show(doorScreen);
+}
+loadFromLink();
+
+function getNextChristmas() {
+  const now = new Date();
+  let year = now.getFullYear();
+  let target = new Date(year, 11, 25, 0, 0, 0, 0);
+  if (now >= target) target = new Date(year + 1, 11, 25, 0, 0, 0, 0);
+  return target;
+}
+let christmasTarget = getNextChristmas();
+function updateChristmasCountdown() {
+  const now = new Date();
+  if (now >= christmasTarget) christmasTarget = getNextChristmas();
+  const remaining = Math.max(0, christmasTarget - now.getTime());
+  const days = Math.floor(remaining / 86400000);
+  const hours = Math.floor((remaining % 86400000) / 3600000);
+  const minutes = Math.floor((remaining % 3600000) / 60000);
+  const seconds = Math.floor((remaining % 60000) / 1000);
+  const values = { countDays: days, countHours: String(hours).padStart(2, "0"), countMinutes: String(minutes).padStart(2, "0"), countSeconds: String(seconds).padStart(2, "0") };
+  Object.entries(values).forEach(([id, value]) => { const el = document.getElementById(id); if (el) el.textContent = value; });
+  const yearEl = document.getElementById("christmasYear");
+  if (yearEl) yearEl.textContent = christmasTarget.getFullYear();
+  document.querySelectorAll(".count-days-inline").forEach(el => el.textContent = days);
+}
+updateChristmasCountdown();
+setInterval(updateChristmasCountdown, 1000);
+
+</script>
+
+</body></html>

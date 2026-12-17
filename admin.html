@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102a22">
+<title>Evergreen Christmas | Admin Portal</title>
+<style>
+:root{--bg:#f4f6f3;--panel:#fff;--ink:#182b23;--muted:#78847d;--green:#123d30;--green2:#1b5944;--gold:#d8b56b;--line:#e7ece7;--red:#a63838;--shadow:0 12px 34px #173b2b0d}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}button,input,select{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+.login-screen{min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 15% 10%,#2d6a50 0,transparent 32%),linear-gradient(135deg,#0d241d,#153f30 58%,#102b22)}
+.login-card{width:min(100%,440px);background:#fff;border:1px solid #ffffff55;border-radius:24px;padding:34px;box-shadow:0 28px 80px #0005}.brand-mark{width:54px;height:54px;border-radius:17px;display:grid;place-items:center;background:linear-gradient(145deg,#e7ca83,#bd9144);color:#18382a;font-size:26px;margin-bottom:22px}.eyebrow{font-size:10px;font-weight:800;letter-spacing:2.4px;text-transform:uppercase;color:#a17b37}.login-card h1{font-family:Georgia,serif;font-size:34px;line-height:1.1;margin:9px 0;color:#17382b}.login-card p{color:var(--muted);line-height:1.6;font-size:14px}.field-label{display:block;font-size:12px;font-weight:750;margin:22px 0 8px}.field{width:100%;border:1px solid #dfe6df;border-radius:11px;padding:13px 14px;background:#fbfcfa;outline:none;color:var(--ink)}.field:focus{border-color:#b99753;box-shadow:0 0 0 3px #d8b56b28}.primary{border:0;border-radius:11px;background:linear-gradient(110deg,#123d30,#246448);color:white;padding:13px 18px;font-weight:800;box-shadow:0 6px 14px #123d3022}.primary:disabled,.danger:disabled{opacity:.55;cursor:wait}.login-card .primary{width:100%;margin-top:18px}.error-text{min-height:20px;color:var(--red);font-size:12px;margin:12px 0 0}.secure-note{display:flex;gap:8px;align-items:center;color:#78847d;font-size:11px;margin-top:22px}
+.app{min-height:100vh}.sidebar{position:fixed;inset:0 auto 0 0;width:248px;background:linear-gradient(180deg,#102c23,#153f30);color:white;padding:25px 17px;display:flex;flex-direction:column;z-index:10}.side-brand{display:flex;align-items:center;gap:12px;padding:3px 8px 27px;border-bottom:1px solid #ffffff1c}.side-logo{width:40px;height:40px;border-radius:13px;background:linear-gradient(145deg,#e8cd8d,#bd9144);display:grid;place-items:center;color:#16372a;font-size:21px}.side-brand strong{font:700 15px Georgia,serif;letter-spacing:.5px}.side-brand small{display:block;color:#d8c89e;font-size:9px;letter-spacing:2px;margin-top:5px}.nav-label{font-size:9px;letter-spacing:2px;color:#a8b9ae;font-weight:800;padding:25px 11px 10px}.nav-link{display:flex;align-items:center;gap:12px;width:100%;border:0;background:transparent;color:#dce8df;text-align:left;padding:12px;border-radius:10px;font-size:12px;font-weight:650;margin:2px 0}.nav-link.active,.nav-link:hover{background:#ffffff17;color:#f1d99f}.nav-icon{width:20px;text-align:center;font-size:16px}.side-bottom{margin-top:auto;border-top:1px solid #ffffff1c;padding:17px 8px 0;color:#a8b9ae;font-size:10px;line-height:1.7}.online-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#75d6a0;margin-right:6px}.main{margin-left:248px;min-height:100vh}.topbar{height:76px;background:#ffffffd9;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 34px;position:sticky;top:0;z-index:5}.crumb{font-size:12px;color:var(--muted)}.crumb strong{color:var(--ink)}.top-actions{display:flex;align-items:center;gap:12px}.admin-chip{display:flex;align-items:center;gap:9px;font-size:11px;font-weight:750}.avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#e9dfc6;color:#604c25;font-weight:850}.ghost{border:1px solid var(--line);background:white;color:var(--ink);border-radius:9px;padding:9px 12px;font-size:11px;font-weight:750}.content{max-width:1400px;margin:0 auto;padding:30px 34px 55px}.welcome{display:flex;justify-content:space-between;align-items:flex-end;gap:15px;flex-wrap:wrap}.welcome h1{font:700 29px Georgia,serif;margin:0 0 7px;color:#18382b}.welcome p{margin:0;color:var(--muted);font-size:12px}.date-pill{background:#fff;border:1px solid var(--line);border-radius:30px;padding:9px 13px;color:#68766d;font-size:10px;font-weight:700}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:26px 0}.stat-card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:18px;box-shadow:var(--shadow);min-width:0}.stat-head{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px;font-weight:700}.stat-icon{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:#edf4ef;color:#246448;font-size:16px}.stat-value{display:block;font:700 30px Georgia,serif;color:#173d2e;margin:13px 0 5px}.stat-foot{font-size:10px;color:#8a958e}.section-grid{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:16px;align-items:start}.panel{background:white;border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow);overflow:hidden}.panel-head{padding:19px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.panel-head h2{font:700 17px Georgia,serif;margin:0;color:#1b392d}.panel-head p{font-size:10px;color:var(--muted);margin:5px 0 0}.filters{display:flex;gap:8px;flex-wrap:wrap}.filters .field{width:auto;min-width:150px;padding:9px 11px;font-size:11px;border-radius:9px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:760px}th{background:#fafbf9;color:#879189;font-size:9px;letter-spacing:1.1px;text-transform:uppercase;text-align:left;padding:13px 15px;font-weight:850}td{padding:13px 15px;border-top:1px solid #eff2ee;font-size:11px;vertical-align:middle}tbody tr:hover{background:#fbfcfa}.person{display:flex;align-items:center;gap:10px;min-width:120px}.person strong{display:block;font-size:11px;color:#24392e}.person small{display:block;color:#9aa39d;font-size:9px;margin-top:3px}.thumb{width:39px;height:39px;object-fit:cover;border-radius:10px;background:#eef1ed}.no-photo{width:39px;height:39px;border-radius:10px;background:#f1eee4;display:grid;place-items:center;color:#a08a5d;font-size:15px}.status{display:inline-flex;align-items:center;gap:5px;padding:5px 8px;border-radius:30px;background:#edf7ef;color:#35724a;font-size:9px;font-weight:800}.status:before{content:"";width:5px;height:5px;background:#4caa69;border-radius:50%}.row-actions{display:flex;gap:6px}.small-btn{border:1px solid #e4e9e3;background:#fff;border-radius:7px;padding:7px 9px;font-size:9px;font-weight:800;color:#365344;white-space:nowrap}.small-btn:hover{background:#f3f7f3}.danger{border:1px solid #f0dada;background:#fff7f6;color:#a63838;border-radius:7px;padding:7px 9px;font-size:9px;font-weight:800;white-space:nowrap}.empty{padding:40px 15px;text-align:center;color:var(--muted);font-size:12px}.empty strong{display:block;color:#34483c;margin-bottom:5px}.panel-body{padding:18px}.quick-item{display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-bottom:1px solid #f0f2ef}.quick-item:last-child{border-bottom:0}.quick-icon{width:29px;height:29px;border-radius:9px;background:#f4f0e5;display:grid;place-items:center;color:#947333;flex:none}.quick-item strong{display:block;font-size:10px}.quick-item span{display:block;font-size:9px;color:var(--muted);line-height:1.5;margin-top:4px}.notice{background:#f8f5eb;border:1px solid #eee4c9;color:#78633b;border-radius:10px;padding:12px;font-size:10px;line-height:1.6;margin-top:15px}.footer-note{color:#a0aaa3;font-size:9px;text-align:center;padding:24px 0 0}.toast{position:fixed;right:22px;bottom:22px;background:#173d2e;color:white;padding:12px 16px;border-radius:10px;font-size:11px;box-shadow:0 10px 30px #0002;z-index:30}.modal-backdrop{position:fixed;inset:0;background:#0b1d16a8;display:grid;place-items:center;padding:20px;z-index:40}.modal{width:min(100%,440px);background:white;border-radius:17px;padding:22px;box-shadow:0 25px 70px #0004}.modal h3{font:700 20px Georgia,serif;margin:0 0 9px}.modal p{font-size:12px;color:var(--muted);line-height:1.6}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}.mobile-menu{display:none}
+@media(max-width:1050px){.section-grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.sidebar{width: min(280px,85vw);transform:translateX(-105%);transition:transform .25s;box-shadow:15px 0 40px #0002}.sidebar.open{transform:translateX(0)}.main{margin-left:0}.topbar{height:64px;padding:0 16px}.content{padding:23px 15px 40px}.welcome h1{font-size:25px}.stats{gap:9px;margin:20px 0}.stat-card{padding:14px}.stat-value{font-size:26px}.stat-head{font-size:10px}.mobile-menu{display:inline-flex}.admin-chip .admin-label{display:none}.panel-head{padding:15px}.filters{width:100%}.filters .field{flex:1;min-width:0}.login-card{padding:27px 23px}}
+</style>
+</head>
+<body>
+<section id="loginScreen" class="login-screen">
+  <div class="login-card">
+    <div class="brand-mark">✦</div>
+    <div class="eyebrow">Evergreen Christmas</div>
+    <h1>Administration Portal</h1>
+    <p>Sign in to securely manage Christmas greetings, recipient pictures and website records.</p>
+    <form id="loginForm">
+      <label class="field-label" for="password">Administrator password</label>
+      <input class="field" id="password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+      <button id="loginButton" class="primary" type="submit">Sign in to dashboard&nbsp; →</button>
+    </form>
+    <div id="loginError" class="error-text" role="alert"></div>
+    <div class="secure-note">♧ &nbsp; Protected administrator access</div>
+  </div>
+</section>
+
+<div id="app" class="app hidden">
+  <aside id="sidebar" class="sidebar">
+    <div class="side-brand"><div class="side-logo">✦</div><div><strong>EVERGREEN</strong><small>CHRISTMAS ADMIN</small></div></div>
+    <div class="nav-label">WORKSPACE</div>
+    <button class="nav-link active" type="button" data-scroll="overview"><span class="nav-icon">▦</span> Overview</button>
+    <button class="nav-link" type="button" data-scroll="recordsPanel"><span class="nav-icon">▤</span> Greeting records</button>
+    <div class="nav-label">MANAGEMENT</div>
+    <button class="nav-link" type="button" data-scroll="recordsPanel"><span class="nav-icon">♧</span> Recipient pictures</button>
+    <button class="nav-link" type="button" id="refreshNav"><span class="nav-icon">↻</span> Refresh records</button>
+    <div class="side-bottom"><span class="online-dot"></span> Admin portal active<br>Evergreen Christmas · Private</div>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <div class="crumb"><button class="ghost mobile-menu" id="menuButton" type="button">☰</button> &nbsp; Workspace / <strong>Overview</strong></div>
+      <div class="top-actions"><div class="admin-chip"><span class="avatar">A</span><span class="admin-label">Administrator</span></div><button id="logoutButton" class="ghost" type="button">Log out ↗</button></div>
+    </header>
+    <div class="content" id="overview">
+      <div class="welcome"><div><div class="eyebrow">Management overview</div><h1>Good day, Administrator.</h1><p>Here's what's happening across your Christmas greeting website.</p></div><div class="date-pill" id="todayLabel">EVERGREEN · ADMINISTRATION</div></div>
+      <section class="stats" aria-label="Greeting statistics">
+        <article class="stat-card"><div class="stat-head">Total greetings <span class="stat-icon">✉</span></div><strong class="stat-value" id="totalGreetings">—</strong><div class="stat-foot">All saved greeting records</div></article>
+        <article class="stat-card"><div class="stat-head">Pictures uploaded <span class="stat-icon">▧</span></div><strong class="stat-value" id="totalPictures">—</strong><div class="stat-foot">Recipient images stored</div></article>
+        <article class="stat-card"><div class="stat-head">Unique senders <span class="stat-icon">♙</span></div><strong class="stat-value" id="totalSenders">—</strong><div class="stat-foot">People sending greetings</div></article>
+        <article class="stat-card"><div class="stat-head">Unique recipients <span class="stat-icon">♡</span></div><strong class="stat-value" id="totalRecipients">—</strong><div class="stat-foot">People receiving greetings</div></article>
+      </section>
+      <div class="section-grid">
+        <section class="panel" id="recordsPanel">
+          <div class="panel-head"><div><h2>Greeting records</h2><p id="recordCount">Loading saved records…</p></div><div class="filters"><input id="search" class="field" type="search" placeholder="Search names…" aria-label="Search records"><select id="photoFilter" class="field" aria-label="Filter by picture"><option value="all">All records</option><option value="with">With picture</option><option value="without">Without picture</option></select><button id="refreshButton" class="ghost" type="button">↻ Refresh</button></div></div>
+          <div class="table-wrap"><table><thead><tr><th>Recipient</th><th>Sender</th><th>Date created</th><th>Picture</th><th>Link</th><th>Manage</th></tr></thead><tbody id="records"><tr><td colspan="6" class="empty">Loading records…</td></tr></tbody></table></div>
+        </section>
+        <aside>
+          <section class="panel"><div class="panel-head"><div><h2>Portal status</h2><p>Connection and security</p></div></div><div class="panel-body"><div class="quick-item"><div class="quick-icon">✓</div><div><strong>Admin session</strong><span id="sessionStatus">Authenticated</span></div></div><div class="quick-item"><div class="quick-icon">↗</div><div><strong>Greeting records</strong><span id="connectionStatus">Waiting for server response</span></div></div><div class="quick-item"><div class="quick-icon">▧</div><div><strong>Picture records</strong><span>Recipient photos are shown when a saved image is available.</span></div></div><div class="notice">Changes made here affect saved website records. Deleting a greeting is permanent and cannot be undone.</div></div></section>
+          <section class="panel" style="margin-top:15px"><div class="panel-head"><div><h2>Quick guide</h2><p>Managing your greetings</p></div></div><div class="panel-body"><div class="quick-item"><div class="quick-icon">⌕</div><div><strong>Find a greeting</strong><span>Search using the sender's or recipient's name.</span></div></div><div class="quick-item"><div class="quick-icon">↗</div><div><strong>Open a greeting</strong><span>Use the greeting link to preview the visitor's card.</span></div></div><div class="quick-item"><div class="quick-icon">×</div><div><strong>Remove a record</strong><span>Delete only when you are sure the record should be removed.</span></div></div></div></section>
+        </aside>
+      </div>
+      <div class="footer-note">EVERGREEN CHRISTMAS · PRIVATE ADMINISTRATION PORTAL</div>
+    </div>
+  </main>
+</div>
+
+<div id="confirmModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="confirmTitle"><div class="modal"><h3 id="confirmTitle">Delete greeting record?</h3><p>This will permanently delete the selected greeting record and its associated recipient picture, if your server is configured to remove it. This action cannot be undone.</p><div class="modal-actions"><button id="cancelDelete" class="ghost" type="button">Cancel</button><button id="confirmDelete" class="danger" type="button">Delete permanently</button></div></div></div>
+<div id="toast" class="toast hidden" role="status"></div>
+<script>
+const $ = id => document.getElementById(id);
+let allRecords = [];
+let pendingDeleteId = null;
+let toastTimer = null;
+
+async function api(url, options = {}) {
+  const headers = { ...(options.headers || {}) };
+  if (options.body && !(options.body instanceof FormData)) headers["Content-Type"] = "application/json";
+  const response = await fetch(url, { credentials: "same-origin", ...options, headers });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(data.error || `Request failed (${response.status}).`);
+  return data;
+}
+function showToast(message) {
+  $("toast").textContent = message;
+  $("toast").classList.remove("hidden");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => $("toast").classList.add("hidden"), 2600);
+}
+function showApp() {
+  $("loginScreen").classList.add("hidden");
+  $("app").classList.remove("hidden");
+  loadRecords();
+}
+function showLogin(message = "") {
+  $("app").classList.add("hidden");
+  $("loginScreen").classList.remove("hidden");
+  $("loginError").textContent = message;
+  $("password").value = "";
+}
+function safeDate(value) {
+  if (!value) return "—";
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? "—" : date.toLocaleString([], { dateStyle: "medium", timeStyle: "short" });
+}
+function textCell(value, className) {
+  const el = document.createElement("span");
+  if (className) el.className = className;
+  el.textContent = value == null || value === "" ? "—" : String(value);
+  return el;
+}
+function buildRecordRow(record) {
+  const tr = document.createElement("tr");
+  const recipientCell = document.createElement("td");
+  const recipient = document.createElement("div"); recipient.className = "person";
+  if (record.photo) {
+    const img = document.createElement("img"); img.className = "thumb"; img.alt = "Recipient"; img.loading = "lazy"; img.src = String(record.photo); recipient.append(img);
+  } else {
+    const noPhoto = document.createElement("div"); noPhoto.className = "no-photo"; noPhoto.textContent = "♡"; recipient.append(noPhoto);
+  }
+  const recipientInfo = document.createElement("div"); recipientInfo.append(textCell(record.recipient));
+  const recipientSub = document.createElement("small"); recipientSub.textContent = "Recipient"; recipientInfo.append(recipientSub); recipient.append(recipientInfo); recipientCell.append(recipient);
+  const senderCell = document.createElement("td"); senderCell.append(textCell(record.sender));
+  const dateCell = document.createElement("td"); dateCell.textContent = safeDate(record.createdAt);
+  const pictureCell = document.createElement("td"); const status = document.createElement("span"); status.className = "status"; status.textContent = record.photo ? "Uploaded" : "No picture"; if (!record.photo) { status.style.background = "#f2f3f1"; status.style.color = "#7d8981"; status.style.setProperty("--unused", "0"); status.style.setProperty("border", "1px solid #e8ece8"); } pictureCell.append(status);
+  const linkCell = document.createElement("td"); const link = document.createElement("a"); link.href = `/g/${encodeURIComponent(String(record.id))}`; link.target = "_blank"; link.rel = "noopener noreferrer"; link.className = "small-btn"; link.textContent = "Open ↗"; link.style.textDecoration = "none"; linkCell.append(link);
+  const actionCell = document.createElement("td"); const actions = document.createElement("div"); actions.className = "row-actions"; const del = document.createElement("button"); del.className = "danger"; del.type = "button"; del.textContent = "Delete"; del.dataset.deleteId = String(record.id); actions.append(del); actionCell.append(actions);
+  tr.append(recipientCell, senderCell, dateCell, pictureCell, linkCell, actionCell);
+  return tr;
+}
+function renderRecords() {
+  const query = $("search").value.trim().toLocaleLowerCase();
+  const photoFilter = $("photoFilter").value;
+  const filtered = allRecords.filter(record => {
+    const names = `${record.sender || ""} ${record.recipient || ""}`.toLocaleLowerCase();
+    const matchesText = names.includes(query);
+    const matchesPhoto = photoFilter === "all" || (photoFilter === "with" ? Boolean(record.photo) : !record.photo);
+    return matchesText && matchesPhoto;
+  });
+  $("recordCount").textContent = `Showing ${filtered.length} of ${allRecords.length} saved greeting${allRecords.length === 1 ? "" : "s"}`;
+  const tbody = $("records"); tbody.replaceChildren();
+  if (!filtered.length) {
+    const row = document.createElement("tr"); const cell = document.createElement("td"); cell.colSpan = 6; cell.className = "empty";
+    const strong = document.createElement("strong"); strong.textContent = allRecords.length ? "No matching greetings" : "No greeting records yet";
+    const hint = document.createElement("span"); hint.textContent = allRecords.length ? "Try another search or filter." : "New greetings created on your website will appear here.";
+    cell.append(strong, hint); row.append(cell); tbody.append(row); return;
+  }
+  filtered.forEach(record => tbody.append(buildRecordRow(record)));
+}
+async function loadRecords() {
+  $("connectionStatus").textContent = "Connecting to website records…";
+  $("refreshButton").disabled = true;
+  try {
+    const data = await api("/api/admin/greetings");
+    allRecords = Array.isArray(data.records) ? data.records : [];
+    $("totalGreetings").textContent = data.totalGreetings ?? allRecords.length;
+    $("totalPictures").textContent = data.totalPictures ?? allRecords.filter(r => r.photo).length;
+    $("totalSenders").textContent = data.totalSenders ?? new Set(allRecords.map(r => r.sender).filter(Boolean)).size;
+    $("totalRecipients").textContent = data.totalRecipients ?? new Set(allRecords.map(r => r.recipient).filter(Boolean)).size;
+    $("connectionStatus").textContent = "Connected · greeting records loaded";
+    $("sessionStatus").textContent = "Administrator session is active";
+    renderRecords();
+  } catch (error) {
+    $("connectionStatus").textContent = error.message;
+    if (/log in|unauthori[sz]ed|session|forbidden/i.test(error.message)) showLogin("Your admin session has expired. Please sign in again.");
+    else showToast(`Could not load records: ${error.message}`);
+  } finally { $("refreshButton").disabled = false; }
+}
+$("loginForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  const button = $("loginButton"); button.disabled = true; button.textContent = "Signing in…";
+  $("loginError").textContent = "";
+  try {
+    await api("/api/admin/login", { method: "POST", body: JSON.stringify({ password: $("password").value }) });
+    showApp();
+  } catch (error) { $("loginError").textContent = error.message; }
+  finally { button.disabled = false; button.textContent = "Sign in to dashboard  →"; }
+});
+$("logoutButton").addEventListener("click", async () => {
+  try { await api("/api/admin/logout", { method: "POST", body: "{}" }); } catch (_) {}
+  showLogin("You have been signed out.");
+});
+$("refreshButton").addEventListener("click", loadRecords);
+$("refreshNav").addEventListener("click", () => { $("sidebar").classList.remove("open"); loadRecords(); });
+$("search").addEventListener("input", renderRecords);
+$("photoFilter").addEventListener("change", renderRecords);
+$("records").addEventListener("click", event => {
+  const button = event.target.closest("[data-delete-id]");
+  if (!button) return;
+  pendingDeleteId = button.dataset.deleteId;
+  $("confirmModal").classList.remove("hidden");
+});
+function closeModal() { pendingDeleteId = null; $("confirmModal").classList.add("hidden"); }
+$("cancelDelete").addEventListener("click", closeModal);
+$("confirmModal").addEventListener("click", event => { if (event.target === $("confirmModal")) closeModal(); });
+$("confirmDelete").addEventListener("click", async () => {
+  if (!pendingDeleteId) return;
+  const button = $("confirmDelete"); button.disabled = true; button.textContent = "Deleting…";
+  try {
+    await api(`/api/admin/greetings/${encodeURIComponent(pendingDeleteId)}`, { method: "DELETE" });
+    closeModal(); await loadRecords(); showToast("Greeting record deleted.");
+  } catch (error) { showToast(error.message); }
+  finally { button.disabled = false; button.textContent = "Delete permanently"; }
+});
+$("menuButton").addEventListener("click", () => $("sidebar").classList.toggle("open"));
+document.querySelectorAll("[data-scroll]").forEach(button => button.addEventListener("click", () => {
+  document.getElementById(button.dataset.scroll)?.scrollIntoView({ behavior: "smooth" });
+  document.querySelectorAll(".nav-link").forEach(link => link.classList.toggle("active", link === button));
+  $("sidebar").classList.remove("open");
+}));
+$("todayLabel").textContent = new Date().toLocaleDateString([], { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+(async () => {
+  try { await api("/api/admin/session"); showApp(); }
+  catch (_) { showLogin(); }
+})();
+</script>
+</body>
+</html>
