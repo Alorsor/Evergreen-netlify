@@ -54,12 +54,23 @@ async function records() {
   }
   return result.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
 }
+
 function routeFrom(request, context) {
   const splat = context.params?.splat;
-  if (splat) return "/" + splat.replace(/^\/+/, "");
   const url = new URL(request.url);
-  return url.pathname.replace(/^\/\.netlify\/functions\/api\/?/, "/");
+
+  let path = splat
+    ? "/" + splat.replace(/^\/+/, "")
+    : url.pathname.replace(
+        /^\/\.netlify\/functions\/api\/?/,
+        "/"
+      );
+
+  path = path.replace(/^\/api(?=\/|$)/, "");
+
+  return path || "/";
 }
+
 export default async (request, context) => {
   try {
     const route = routeFrom(request, context);
