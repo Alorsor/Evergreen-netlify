@@ -70,66 +70,80 @@
 @media(prefers-reduced-motion:reduce){.gift-box-art,.gift-tap-label,.gift-sparkle{animation:none!important}}
 
  
-/* =====================================
-   CHRISTMAS BACKGROUND + GLASS EFFECT
-   ===================================== */
+/* =========================================
+   CHRISTMAS WEBSITE - TRANSPARENT BACKGROUND
+   ========================================= */
 
-/* MAIN BACKGROUND IMAGE */
+/* BACKGROUND PICTURE */
 body {
     background-image: url("wow.png") !important;
     background-size: cover !important;
     background-position: center center !important;
     background-repeat: no-repeat !important;
     background-attachment: fixed !important;
-    background-color: #17251c;
+    background-color: #e8e0d0;
 }
 
-/* MAIN PAGE AND CONTENT AREAS */
-.poster,
-.door-screen,
-.form-screen,
+/* MAIN HOMEPAGE - REMOVE SOLID WHITE COVER */
+.greeting-page,
 .card-screen {
-    background: rgba(255, 255, 255, 0.20) !important;
+    background: rgba(255, 255, 255, 0.10) !important;
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+}
+
+/* MAIN CHRISTMAS CONTENT - LIGHT FROSTED GLASS */
+.poster {
+    background: rgba(255, 255, 255, 0.12) !important;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    border: 1px solid rgba(255, 255, 255, 0.30);
+    border-radius: 18px;
+}
+
+/* COUNTDOWN */
+.countdown-panel {
+    background: linear-gradient(
+        120deg,
+        rgba(125, 16, 32, 0.82),
+        rgba(165, 30, 44, 0.82) 55%,
+        rgba(23, 101, 60, 0.82)
+    ) !important;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+/* FORM PANEL */
+.form-panel {
+    background: rgba(255, 253, 248, 0.48) !important;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(236, 217, 182, 0.65);
+}
+
+/* OUTER DECORATIVE BORDER */
+.page-border {
+    border-color: rgba(217, 181, 107, 0.85);
+}
+
+/* FOOTER */
+footer {
+    background: rgba(255, 250, 241, 0.35) !important;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+/* KEEP THE GREETING CARD BEAUTIFUL */
+.beautiful-card {
+    background: rgba(255, 253, 244, 0.72) !important;
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
 }
 
-/* CHRISTMAS GREETING CARD */
-.beautiful-card {
-    background: rgba(255, 255, 255, 0.24) !important;
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border: 2px solid rgba(255, 255, 255, 0.65);
-    border-radius: 22px;
-    box-shadow: 0 8px 35px rgba(0, 0, 0, 0.22);
-}
-
-/* COUNTDOWN GLASS BOX */
-.countdown {
-    background: rgba(120, 20, 35, 0.72) !important;
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.35);
-    border-radius: 18px;
-}
-
-/* OTHER CONTENT BOXES */
-.form-container,
-.door-content,
-.gift-box {
-    background: rgba(255, 255, 255, 0.20) !important;
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.45);
-    border-radius: 18px;
-    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.16);
-}
-
-/* RESPONSIVE BACKGROUND */
+/* MOBILE BACKGROUND */
 @media (max-width: 768px) {
     body {
         background-attachment: scroll !important;
-        background-position: center center !important;
     }
 }
 
