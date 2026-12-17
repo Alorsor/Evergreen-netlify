@@ -1,5 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&family=DM+Sans:wght@400;600;700&display=swap');
-*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;min-height:100vh;background:#fff;color:#4b1d22;font-family:'DM Sans',sans-serif}.snowfall{position:fixed;inset:0;pointer-events:none;z-index:5;opacity:.38;background-image:radial-gradient(2px 2px at 25px 35px,#fff 99%,transparent),radial-gradient(2px 2px at 100px 90px,#fff 99%,transparent),radial-gradient(1.5px 1.5px at 160px 145px,#fff 99%,transparent);background-size:190px 180px;animation:snow 17s linear infinite}@keyframes snow{to{background-position:0 360px}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+.snowfall{position:fixed;inset:0;pointer-events:none;z-index:5;opacity:.38;background-image:radial-gradient(2px 2px at 25px 35px,#fff 99%,transparent),radial-gradient(2px 2px at 100px 90px,#fff 99%,transparent),radial-gradient(1.5px 1.5px at 160px 145px,#fff 99%,transparent);background-size:190px 180px;animation:snow 17s linear infinite}@keyframes snow{to{background-position:0 360px}}
 .door-screen{min-height:100vh;background:linear-gradient(#d9f1f5,#f8fbf7 70%,#e7f2ed);display:flex;flex-direction:column;justify-content:center;align-items:center;padding:22px}.door-frame{height:min(72vh,570px);width:min(94vw,1000px);display:flex;position:relative;background:#a9683e;border:13px solid #7a452b;box-shadow:0 18px 45px #3b211d55;overflow:hidden}.wood-door{width:50%;padding:24px;background:linear-gradient(90deg,#b97d50,#d49a68 45%,#b8794b);border:8px ridge #d7a078;display:flex;flex-direction:column;gap:22px}.left-door{border-right:4px solid #80502f}.right-door{border-left:4px solid #e0b083}.glass-grid{height:68%;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr);gap:7px;background:#a66d48;border:7px solid #9c603b;padding:5px}.glass-grid i{background:linear-gradient(135deg,#8bd1e2,#e1f7f5 70%,#a8dce4);border:3px solid #d59c6b;box-shadow:inset 0 0 15px #fff8}.door-panel{flex:1;border:9px double #9b603c;background:linear-gradient(135deg,#c58c5e,#b8794d)}.bell-area{position:absolute;left:25%;top:18%;transform:translateX(-50%);display:flex;align-items:center;flex-direction:column;z-index:2}.touch-label{color:#b00016;background:#fff4e8;font:bold 16px Georgia;padding:5px 10px;border-radius:5px;text-shadow:0 1px #fff}.arrow-down{font-size:27px;color:#c00;font-weight:bold;line-height:1}.hanging-bell{border:0;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;filter:drop-shadow(0 6px 4px #422);animation:swing 2.4s ease-in-out infinite}.bell-ribbon{font-size:34px;margin-bottom:-9px}.bell-icon{font-size:76px}.hanging-bell:hover{transform:scale(1.08)}@keyframes swing{0%,100%{rotate:-6deg}50%{rotate:6deg}}.door-caption{font:italic 19px 'Playfair Display',serif;color:#7a2830;margin:18px}
 .greeting-page,.card-screen{position:relative;min-height:100vh;padding:20px 60px 45px;background:radial-gradient(ellipse at center,#fff 50%,#fffaf2 100%);overflow:hidden}.page-border{position:absolute;inset:9px;border:2px solid #d9b56b;pointer-events:none}.page-border:after{content:"";position:absolute;inset:5px;border:1px dashed #c9a05a}.side-decor{position:absolute;top:24px;bottom:25px;width:36px;display:flex;flex-direction:column;justify-content:space-around;align-items:center;font-size:23px;z-index:1}.left-decor{left:12px}.right-decor{right:12px}.poster{max-width:720px;margin:0 auto;text-align:center;position:relative;padding:18px 10px 20px}.brand-word{font:700 19px 'Playfair Display',serif;letter-spacing:3px;color:#b78b36}.wishing{font:700 29px 'Playfair Display',serif;color:#9c1628;margin-top:4px}.advance{font:700 21px 'Playfair Display',serif;color:#ad842c;margin-top:2px}.tiny-line{font:italic 12px Georgia;color:#7b6b54;margin-top:7px}.christmas-logo{position:relative;display:flex;flex-direction:column;align-items:center;margin:14px auto 0;transform:rotate(-3deg);font-family:'Playfair Display',serif;font-weight:800;line-height:.86;text-shadow:2px 3px 0 #f4d5a0,3px 4px 0 #fff}.merry{font-size:clamp(48px,9vw,76px);color:#df2943;letter-spacing:-3px}.christmas{font-size:clamp(48px,9vw,76px);background:linear-gradient(90deg,#1262c7,#8b30ad,#e52c4d,#15924f);background-clip:text;color:transparent;letter-spacing:-4px}.little-star{position:absolute;left:15%;top:0;color:#d8a32e;font-size:30px}.holly{position:absolute;right:14%;bottom:0;color:#168149;font-size:28px}.snow-people{display:flex;justify-content:center;gap:26px;font-size:clamp(37px,6vw,55px);margin:14px auto 10px}.form-panel{max-width:560px;margin:0 auto;background:#fffdf8;border:1px solid #ecd9b6;border-radius:12px;padding:15px 20px;box-shadow:0 8px 24px #6c2a2412}.form-intro{font-size:11px;letter-spacing:2px;font-weight:700;color:#9b782e;margin-bottom:9px}form{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;text-align:left}label{font-size:11px;color:#795b46;font-weight:700;align-self:end}input{min-width:0;width:100%;padding:12px 13px;border:1px solid #e1cba7;border-radius:7px;background:#fffaf0;font:14px 'DM Sans',sans-serif;color:#4a2924;outline:none}input:focus{border-color:#b88737;box-shadow:0 0 0 3px #d7b36b30}.go-button{grid-column:1/-1;border:0;border-radius:7px;background:linear-gradient(90deg,#168b3c,#08702d);color:#fff;padding:13px 18px;font-weight:700;letter-spacing:1px;cursor:pointer;box-shadow:0 4px 10px #145b2d30}.go-button:hover{filter:brightness(1.08);transform:translateY(-1px)}.form-error{color:#b00020;font-size:12px;margin:7px 0}.link-result{margin-top:13px;background:#eff8ee;padding:13px;border-radius:8px;color:#216438;font-size:13px}.link-result input{margin:9px 0;background:white}.share-actions{display:flex;gap:8px}.share-actions button{flex:1;border:0;border-radius:6px;padding:11px;background:#176b39;color:white;font-weight:700;cursor:pointer}.share-actions button+button{background:#a20f27}.bottom-greeting{font-size:10px;letter-spacing:2px;color:#a17a36;margin-top:16px}
 .card-screen{display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:35px}.beautiful-card{position:relative;width:min(100%,680px);text-align:center;padding:35px 36px 26px;background:linear-gradient(145deg,#fffdf4,#fff1d6);border:9px double #c69a43;outline:1px solid #9e6b27;outline-offset:5px;border-radius:8px;box-shadow:0 20px 55px #5c321e25;overflow:hidden}.beautiful-card:before,.beautiful-card:after{content:"❦";position:absolute;color:#c9a45e;font-size:72px;opacity:.24}.beautiful-card:before{left:8px;top:5px}.beautiful-card:after{right:8px;bottom:0;transform:rotate(180deg)}.card-topline{font-size:10px;letter-spacing:3px;color:#9c792e}.card-wreath{font-size:46px;margin:10px}.card-from{font:italic 16px 'Playfair Display',serif;color:#72513c}.beautiful-card h1{font:800 clamp(42px,8vw,68px)/1.05 'Playfair Display',serif;color:#a20d28;margin:15px 0}.beautiful-card h1 span{display:block;color:#188149}.card-illustration{font-size:48px;margin:16px}.card-dear{font:700 22px 'Playfair Display',serif;color:#743023}.card-message{max-width:490px;margin:13px auto 20px;font:16px/1.8 'Playfair Display',serif;color:#5f4a3c}.card-signoff{font:italic 17px 'Playfair Display',serif;color:#9c1628}.card-heart{color:#b92739;font-size:23px;margin:8px}.card-bottom{font-size:10px;letter-spacing:3px;color:#99732d}.make-own{width:min(100%,450px);text-align:center;margin:27px auto}.make-own p{color:#792034;font-weight:700}.make-own .go-button{width:100%}.not-found{padding:15vh 20px;text-align:center}.not-found>div{font-size:60px}.not-found h1{font:700 32px 'Playfair Display',serif;color:#8c1021}.not-found p{color:#71594b}.not-found button{margin-top:15px;padding:14px 25px}footer{text-align:center;padding:14px;color:#8a725c;font-size:11px;background:#fffaf1;position:relative;z-index:2}
@@ -33,7 +34,7 @@
 .photo-input{grid-column:1/-1;padding:9px;background:#fff8e9;border:1px dashed #c9a45e}
 .photo-preview-wrap{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:10px;background:#fff8e9;border:1px solid #ead7ae;border-radius:9px;color:#765b3c;font-size:12px}
 .photo-preview-wrap[hidden],.recipient-photo-card-wrap[hidden]{display:none}
-.photo-preview-wrap img{width:76px;height:76px;object-fit:cover;border-radius:50%;border:3px solid #c69a43;box-shadow:0 3px 10px #6c2a2420}
+.bodyphoto-preview-wrap img{width:76px;height:76px;object-fit:cover;border-radius:50%;border:3px solid #c69a43;box-shadow:0 3px 10px #6c2a2420}
 .remove-photo{border:0;border-radius:5px;padding:7px 10px;background:#9c1628;color:#fff;font-size:10px;font-weight:700;cursor:pointer}
 .recipient-photo-card-wrap{margin:15px auto 5px}
 .recipient-photo-card-wrap img{display:block;width:clamp(110px,22vw,165px);height:clamp(110px,22vw,165px);object-fit:cover;border-radius:50%;border:7px solid #fff;background:#fff;outline:3px solid #c69a43;box-shadow:0 8px 24px #5c321e25;margin:auto}
@@ -67,32 +68,72 @@
 .open-link:hover{background:#eaf6ed}
 @media(max-width:600px){.gift-box-art{transform:scale(.9)}.gift-screen{padding:25px 14px}.gift-instruction{font-size:14px}}
 @media(prefers-reduced-motion:reduce){.gift-box-art,.gift-tap-label,.gift-sparkle{animation:none!important}}
-body{
-      /* BACKGROUND PICTURE: CHANGE THE FILENAME HERE */
-    background-color: #09251c;
-    background-image:
-        linear-gradient(
-            rgba(4, 25, 17, 0.48),
-            rgba(4, 25, 17, 0.48)
-        ),
-        url("kelvin.jpg");
 
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
-    min-height: 100vh;
-}
+ 
+/* =====================================
+   CHRISTMAS BACKGROUND + GLASS EFFECT
+   ===================================== */
 
-/* Netlify-ready page background and glass-panel refinements */
+/* MAIN BACKGROUND IMAGE */
 body {
-  background-color: #09251c;
-  background-image: radial-gradient(ellipse at top, #1d6244 0%, #09251c 68%);
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  background-attachment: fixed;
+    background-image: url("wow.png") !important;
+    background-size: cover !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+    background-attachment: fixed !important;
+    background-color: #17251c;
 }
+
+/* MAIN PAGE AND CONTENT AREAS */
+.poster,
+.door-screen,
+.form-screen,
+.card-screen {
+    background: rgba(255, 255, 255, 0.20) !important;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+/* CHRISTMAS GREETING CARD */
+.beautiful-card {
+    background: rgba(255, 255, 255, 0.24) !important;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 2px solid rgba(255, 255, 255, 0.65);
+    border-radius: 22px;
+    box-shadow: 0 8px 35px rgba(0, 0, 0, 0.22);
+}
+
+/* COUNTDOWN GLASS BOX */
+.countdown {
+    background: rgba(120, 20, 35, 0.72) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 18px;
+}
+
+/* OTHER CONTENT BOXES */
+.form-container,
+.door-content,
+.gift-box {
+    background: rgba(255, 255, 255, 0.20) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    border-radius: 18px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.16);
+}
+
+/* RESPONSIVE BACKGROUND */
+@media (max-width: 768px) {
+    body {
+        background-attachment: scroll !important;
+        background-position: center center !important;
+    }
+}
+
+
 .door-screen {
   background: linear-gradient(180deg, rgba(217,241,245,.96), rgba(248,251,247,.96) 70%, rgba(231,242,237,.96));
 }
